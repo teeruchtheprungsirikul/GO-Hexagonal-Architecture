@@ -5,7 +5,6 @@ import (
 	"log"
 )
 
-// Adapter customerService
 type customerService struct {
 	custRepo repository.CustomerRepository
 }

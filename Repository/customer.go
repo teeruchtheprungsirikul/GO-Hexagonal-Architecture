@@ -1,4 +1,4 @@
-package repository
+package Repository
 
 // Entities
 type Customer struct {
