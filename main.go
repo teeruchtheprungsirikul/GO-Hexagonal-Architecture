@@ -19,10 +19,16 @@ func main() {
 
 	_ = customerRepository
 
-	customers, err := customerRepository.GetAll()
+	customer, err := customerRepository.GetById(2000)
 	if err != nil {
 		panic(err)
 	}
+	fmt.Println(customer)
 
-	fmt.Println(customers)
+	// customers, err := customerRepository.GetAll()
+	// if err != nil {
+	// 	panic(err)
+	// }
+
+	// fmt.Println(customers)
 }
