@@ -2,18 +2,27 @@ package main
 
 import (
 	repository "bank/Repository"
+	"fmt"
 
 	_ "github.com/go-sql-driver/mysql"
 	"github.com/jmoiron/sqlx"
 )
 
 func main() {
-	db, err := sqlx.Open("mysql", "root:root@tcp(127.0.0.1:3306)/banking")
+	db, err := sqlx.Open("mysql", "root:root@tcp(127.0.0.1:3306)/banking?parseTime=true")
 	if err != nil {
 		panic(err)
 	}
 
+	//Instance
 	customerRepository := repository.NewCustomerRepositoryDB(db)
 
 	_ = customerRepository
+
+	customers, err := customerRepository.GetAll()
+	if err != nil {
+		panic(err)
+	}
+
+	fmt.Println(customers)
 }
