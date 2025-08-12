@@ -6,6 +6,7 @@ type CustomerResponse struct {
 	Status     int    `json:"status"`
 }
 
+// Service Port
 type CustomerService interface {
 	GetCustomers() ([]CustomerResponse, error)
 	GetCustomer(int) (*CustomerResponse, error)

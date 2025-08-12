@@ -2,6 +2,7 @@ package main
 
 import (
 	repository "bank/Repository"
+	"bank/service"
 	"fmt"
 
 	_ "github.com/go-sql-driver/mysql"
@@ -14,21 +15,17 @@ func main() {
 		panic(err)
 	}
 
-	//Instance
+	// Instance
+	// customerRepository
 	customerRepository := repository.NewCustomerRepositoryDB(db)
+	// customerService
+	customerService := service.NewCustomerService(customerRepository)
 
-	_ = customerRepository
-
-	customer, err := customerRepository.GetById(2000)
+	customers, err := customerService.GetCustomers()
 	if err != nil {
 		panic(err)
 	}
-	fmt.Println(customer)
 
-	// customers, err := customerRepository.GetAll()
-	// if err != nil {
-	// 	panic(err)
-	// }
+	fmt.Println(customers)
 
-	// fmt.Println(customers)
 }
