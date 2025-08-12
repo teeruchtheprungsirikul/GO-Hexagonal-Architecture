@@ -2,10 +2,12 @@ package main
 
 import (
 	repository "bank/Repository"
+	"bank/handler"
 	"bank/service"
-	"fmt"
+	"net/http"
 
 	_ "github.com/go-sql-driver/mysql"
+	"github.com/gorilla/mux"
 	"github.com/jmoiron/sqlx"
 )
 
@@ -15,17 +17,18 @@ func main() {
 		panic(err)
 	}
 
-	// Instance
 	// customerRepository
 	customerRepository := repository.NewCustomerRepositoryDB(db)
 	// customerService
 	customerService := service.NewCustomerService(customerRepository)
+	// handler customer
+	customerHandler := handler.NewCustomerHandler(customerService)
 
-	customers, err := customerService.GetCustomer(2000)
-	if err != nil {
-		panic(err)
-	}
+	// router
+	router := mux.NewRouter()
 
-	fmt.Println(customers)
+	router.HandleFunc("/customers", customerHandler.GetCustomers).Methods(http.MethodGet)
+	router.HandleFunc("/customers/{customerID:[0-9]+}", customerHandler.GetCustomer).Methods(http.MethodGet)
 
+	http.ListenAndServe(":8000", router)
 }
