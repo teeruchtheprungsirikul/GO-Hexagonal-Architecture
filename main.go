@@ -18,9 +18,12 @@ func main() {
 	}
 
 	// customerRepository
-	customerRepository := repository.NewCustomerRepositoryDB(db)
+	customerRepositoryDB := repository.NewCustomerRepositoryDB(db)
+	customerRepositoryMock := repository.NewCustomerRepositoryMock()
+	_ = customerRepositoryDB
 	// customerService
-	customerService := service.NewCustomerService(customerRepository)
+	//customerService := service.NewCustomerService(customerRepositoryDB)
+	customerService := service.NewCustomerService(customerRepositoryMock)
 	// handler customer
 	customerHandler := handler.NewCustomerHandler(customerService)
 
